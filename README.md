@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+Loja Fit 💪
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Front-end de uma loja virtual de produtos fitness, com catálogo, carrinho e checkout integrado a pagamento.
 
-Currently, two official plugins are available:
+🔗 Demo: https://site-loja-fit-da-i2ideias.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Funcionalidades
+Vitrine, listagem e detalhe de produtos
+Carrinho com alteração de quantidade e total
+Checkout com validação de campos e preenchimento de endereço pelo CEP (ViaCEP)
+Pagamento por sessão da Stripe, criada pela API
+Tema claro e escuro, com preferência salva
+Transições e animações
+Link "Pular para o conteúdo" para navegação por teclado
+Página de afiliados (interface pronta; o envio ainda não está ligado à API)
+Tecnologias
+React 19, TypeScript e Vite
+React Router
+Tailwind CSS 4
+Framer Motion e GSAP
+Lucide (ícones)
+Deploy na Vercel
+Arquitetura
 
-## React Compiler
+SPA que consome uma API própria, em um repositório separado:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React (Vercel)  →  API REST (Cloudflare Worker)  →  Banco de dados (Supabase)
 
-## Expanding the ESLint configuration
+O estado global usa a Context API (carrinho, tema e autenticação) e as chamadas à API ficam em src/data/api.ts.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+src/
+├── assets/       imagens
+├── components/   componentes reutilizáveis
+├── context/      estado global
+├── data/         acesso à API e dados
+├── lib/          utilitários
+├── pages/        telas
+├── routes/       rotas
+└── types/        tipos TypeScript
+Como rodar
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requer Node.js 20.19+ ou 22.12+.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+bash
+git clone https://github.com/paulobrandao26/Site-lojaFit.git
+cd Site-lojaFit
+npm install
+npm run dev
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Por padrão, o projeto usa a API de produção. Para usar uma API local, crie o arquivo .env.development.local:
 
-```
+VITE_API_URL=http://localhost:8787
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Atenção: sem essa variável, os pedidos de teste vão para a API de produção.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Scripts
+Comando	O que faz
+npm run dev	Servidor de desenvolvimento
+npm run build	Checagem de tipos e build de produção
+npm run preview	Visualiza o build
+npm run lint	Análise do código
+Próximos passos
+Salvar o carrinho entre recarregamentos
+Ligar o formulário de afiliados à API
+Autor
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Paulo Brandão · GitHub
