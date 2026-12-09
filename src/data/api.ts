@@ -86,6 +86,32 @@ export async function criarSessaoPagamento(itens: ItemCheckoutPayload[], pedidoI
   return resposta.json()
 }
 
+export interface MensagemChat {
+  papel: 'usuario' | 'assistente'
+  texto: string
+  produtos?: { id: string; nome: string }[]
+}
+
+export interface RespostaChat {
+  resposta: string
+  produtos: { id: string; nome: string }[]
+}
+
+export async function enviarMensagemChat(mensagens: MensagemChat[]): Promise<RespostaChat> {
+  const resposta = await fetch(`${API_URL}/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mensagens: mensagens.map(({ papel, texto }) => ({ papel, texto })) }),
+  }).catch(() => {
+    throw new Error('Sem conexão com o assistente. Confira sua internet e tente de novo.')
+  })
+  const dados = await resposta.json().catch(() => null)
+  if (!resposta.ok || typeof dados?.resposta !== 'string') {
+    throw new Error(dados?.message || 'O assistente não respondeu agora. Tente de novo.')
+  }
+  return { resposta: dados.resposta, produtos: Array.isArray(dados.produtos) ? dados.produtos : [] }
+}
+
 interface RegisterPayload {
   nome: string
   email: string

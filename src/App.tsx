@@ -1,3 +1,4 @@
+import { ChatAssistente } from './components/ChatAssistente';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { AuthProvider } from './context/AuthContext';
@@ -22,6 +23,7 @@ function App() {
             <AppRoutes />
           </div>
           <Footer />
+          <ChatAssistente />
         </CarrinhoProvider>
       </AuthProvider>
     </TemaProvider>
